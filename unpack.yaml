@@ -1,0 +1,41 @@
+# Enrichment configuration of The Policy Labs Project.
+#
+# unpack reads this file when it generates the SBOM of any repository of
+# the organization, and writes these values on the document and on its top
+# level component. A repository adds to them, or replaces them, in a
+# .unpack.yaml at its top, except for the fields under "locked".
+#
+# Format, fields and variables:
+# https://github.com/carabiner-dev/unpack/blob/main/docs/enrichment.md
+
+document:
+  authors:
+    - "Organization: The Policy Labs Project"
+
+component:
+  supplier: "Organization: The Policy Labs Project"
+
+  references:
+    documentation: ${REPOSITORY_URL}#readme
+    issue-tracker: ${REPOSITORY_URL}/issues
+
+    # Not written for a commit with no tag.
+    release-notes: ${REPOSITORY_URL}/releases/tag/${TAG}
+    release-history: ${REPOSITORY_URL}/releases
+
+    # One security policy for every repository of the project.
+    security-policy:
+      url: https://github.com/policylabs/community/blob/main/SECURITY.md
+      comment: Security policy of the project, kept in the community repository
+
+    # Where the project is run: governance, charter and proposals.
+    support:
+      url: https://github.com/policylabs/community
+      comment: Community repository, with the project's governance and charter
+
+# Who supplies the software and its security policy are the project's to
+# say, not each repository's.
+locked:
+  - supplier
+  - document.authors
+  - references.security-policy
