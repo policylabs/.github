@@ -25,8 +25,8 @@ component:
 
     # One security policy for every repository of the project.
     security-policy:
-      url: https://github.com/policylabs/community/blob/main/SECURITY.md
-      comment: Security policy of the project, kept in the community repository
+      url: https://github.com/policylabs/.github/blob/main/SECURITY.md
+      comment: Security policy of the project, for all its repositories
 
     # Where the project is run: governance, charter and proposals.
     support:
